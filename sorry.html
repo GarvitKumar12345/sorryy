@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>I'm Sorryyyy</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .container {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+    width: 360px;
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    color: #ff5c8a;
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  img {
+    width: 180px;
+    margin-bottom: 10px;
+    animation: floaty 3s ease-in-out infinite;
+  }
+
+  @keyframes floaty {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .typing {
+    color: #ff7aa2;
+    min-height: 24px;
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .buttons {
+    position: relative;
+    margin-top: 20px;
+  }
+
+  button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    margin: 10px;
+  }
+
+  .yes {
+    background: #ff8fab;
+    color: white;
+  }
+
+  .yes:hover {
+    background: #ff5c8a;
+    transform: scale(1.12);
+  }
+
+  .no {
+    background: #ffc2d1;
+    color: white;
+    position: absolute;
+  }
+
+  .final {
+    display: none;
+    font-size: 14px;
+    max-height: 220px;
+    overflow-y: auto;
+    margin-top: 20px;
+    color: #ff5c8a;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* heart rain */
+  .heart {
+    position: fixed;
+    top: -20px;
+    font-size: 18px;
+    animation: fall linear forwards;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+
+  /* cinematic video fade */
+  .cinematic-video {
+    opacity: 0;
+    transform: scale(0.95);
+    animation: videoFade 1.4s ease forwards;
+  }
+
+  @keyframes videoFade {
+    0% { opacity: 0; transform: scale(0.9); filter: blur(6px); }
+    60% { opacity: 1; transform: scale(1.03); filter: blur(1px); }
+    100% { opacity: 1; transform: scale(1); filter: blur(0); }
+  }
+
+  /* soft cinematic glow when forgiven */
+  .cinema-bg {
+    box-shadow: 0 0 120px rgba(255, 140, 170, 0.35);
+    transition: box-shadow 0.6s ease;
+  }
+  }
+
+  .big-message {
+    font-size: 20px;
+    color: #ff5c8a;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- optional soft music -->
+<audio id="sadMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>R u mad at mee… I'm sorryyyy 🥺</h1>
+
+  
+
+  <!-- cute middle video -->
+  <video class="cinematic-video" width="220" autoplay muted loop playsinline style="border-radius:15px; margin:10px 0; box-shadow:0 10px 25px rgba(0,0,0,0.15);">
+    <source src="awww-animals.mp4" type="video/mp4">
+  </video>
+  <div style="font-size:14px; color:#ff7aa2; margin-bottom:5px;">
+    you're a quokka… and that's me with u. always smiling when i'm next to you.
+  </div>
+
+  <div class="typing" id="typingText"></div>
+
+  <div class="buttons">
+    <button class="yes" onclick="forgive()">okay fine 💗</button>
+    <button class="no" id="noBtn">yes im mad 😤</button>
+  </div>
+
+  <div class="final" id="finalMessage"></div>
+</div>
+
+<script>
+  const messages = [
+    "i didn't mean to upset you…",
+    "you really matter to me 🥺",
+    "pls don't stay mad…",
+    "i'm really really sorry…"
+  ];
+
+  const typingText = document.getElementById("typingText");
+  const noBtn = document.getElementById("noBtn");
+  const finalMessage = document.getElementById("finalMessage");
+  const music = document.getElementById("sadMusic");
+
+  // typing effect
+  let msgIndex = 0;
+  let charIndex = 0;
+
+  function typeLoop() {
+    if (msgIndex >= messages.length) return;
+
+    if (charIndex < messages[msgIndex].length) {
+      typingText.textContent += messages[msgIndex].charAt(charIndex);
+      charIndex++;
+      setTimeout(typeLoop, 45);
+    } else {
+      setTimeout(() => {
+        typingText.textContent = "";
+        charIndex = 0;
+        msgIndex++;
+        typeLoop();
+      }, 1400);
+    }
+  }
+  typeLoop();
+
+  // moving NO button (almost impossible to click)
+  function moveButton() {
+    const container = document.querySelector(".container");
+    const rect = container.getBoundingClientRect();
+
+    const maxX = rect.width - noBtn.offsetWidth - 20;
+    const maxY = 120;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+    noBtn.style.transform = "scale(0.95)";
+  }
+
+  // run away on hover
+  noBtn.addEventListener("mouseenter", moveButton);
+
+  // run away if cursor gets close
+  document.addEventListener("mousemove", (e) => {
+    const btnRect = noBtn.getBoundingClientRect();
+    const dx = Math.abs(e.clientX - (btnRect.left + btnRect.width / 2));
+    const dy = Math.abs(e.clientY - (btnRect.top + btnRect.height / 2));
+
+    if (dx < 70 && dy < 50) {
+      moveButton();
+    }
+  });
+
+  // heart rain
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(createHeart, 300);
+
+  // final forgiveness
+  function forgive() {
+    document.querySelector('.container').classList.add('cinema-bg');
+    music.play().catch(() => {});
+    document.querySelector(".buttons").style.display = "none";
+
+    let sorrySpam = "";
+    for (let i = 0; i < 100; i++) {
+      sorrySpam += "I'm sorry ";
+    }
+
+    finalMessage.innerHTML = `
+      <div class="big-message">i missed youu… don't be mad at me 🥺 i really didn't mean it. i don't want to stop talking to youuuu</div>
+      <p>${sorrySpam}</p>
+    `;
+
+    finalMessage.style.display = "block";
+  }
+</script>
+
+</body>
+</html>
